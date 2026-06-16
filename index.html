@@ -6,89 +6,179 @@
 <title>องค์ประกอบของคอมพิวเตอร์</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
     display: flex;
-    background: #f4f6f9;
+    background: #f8fafc;
+    color: #334155;
 }
 
 /* --- ส่วนของ Sidebar --- */
 .sidebar {
-    width: 250px;         /* ความกว้าง 250px */
-    height: 100vh;        /* ความสูง 100vh */
-    background: #1E293B;  /* สีพื้นหลัง #1E293B */
-    color: white;         /* ตัวอักษรสีขาว */
+    width: 260px;
+    height: 100vh;
+    background: #1e293b;
+    color: white;
     position: fixed;
     display: flex;
     flex-direction: column;
+    overflow-y: auto; /* ให้สกロールได้ถ้าเมนูยาวเกินหน้าจอ */
 }
 
 .sidebar h2 {
     text-align: center;
     padding: 25px 20px;
-    background: #0f172a;  /* สีพื้นหลังหัวข้อให้เข้มกว่า Sidebar เล็กน้อยเพื่อให้มีมิติ */
-    font-size: 1.2rem;
-    letter-spacing: 1px;
+    background: #0f172a;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    font-weight: 600;
 }
 
 /* --- ส่วนของเมนู (ใช้ Flexbox) --- */
 .sidebar ul {
     list-style: none;
     display: flex;
-    flex-direction: column; /* จัดเรียงเมนูจากบนลงล่าง */
+    flex-direction: column;
 }
 
 .sidebar ul li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 .sidebar ul li a {
-    display: flex;         /* ใช้ Flexbox ในการจัดวางไอคอนและข้อความ */
-    align-items: center;   /* จัดให้อยู่กึ่งกลางแนวตั้ง */
-    color: white;
+    display: flex;
+    align-items: center;
+    color: #cbd5e1;
     text-decoration: none;
-    padding: 15px 20px;
-    transition: all 0.3s ease; /* เอฟเฟกต์การเปลี่ยนผ่านที่นุ่มนวล */
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
 }
 
 .sidebar ul li a i {
     width: 30px;
-    font-size: 18px;
+    font-size: 16px;
+    color: #38bdf8; /* สีไอคอนฟ้าอ่อน */
 }
 
-/* Hover Effect: เปลี่ยนสีพื้นหลังเมื่อเมาส์ชี้ */
+/* Hover Effect */
 .sidebar ul li a:hover {
-    background: #334155;   /* สีพื้นหลังใหม่เมื่อ Hover */
-    padding-left: 28px;    /* ขยับข้อความไปทางขวาเล็กน้อยเพื่อให้ดูมีลูกเล่น */
+    background: #334155;
+    color: white;
+    padding-left: 26px;
 }
 
-/* --- ส่วนเนื้อหา --- */
+/* --- ส่วนเนื้อหาหลัก --- */
 .content {
-    margin-left: 250px;    /* ดันเนื้อหาหลบ Sidebar */
+    margin-left: 260px;
     padding: 40px;
-    width: calc(100% - 250px);
+    width: calc(100% - 260px);
 }
 
-/* แสดงหัวข้อเว็บไซต์ */
+/* หัวข้อใหญ่ของหน้า */
 .content h1 {
-    color: #1E293B;
-    font-size: 2.5rem;
-    margin-bottom: 15px;
+    color: #0f172a;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    font-weight: 700;
 }
 
-/* แสดงข้อความต้อนรับ */
-.content p {
-    color: #64748B;
+.welcome-text {
+    color: #64748b;
     font-size: 1.1rem;
     line-height: 1.6;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+/* --- Layout ของเนื้อหาบทเรียน (Grid System) --- */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* การ์ดเนื้อหาแต่ละหน่วย */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* รูปภาพประกอบการ์ด */
+.card-img-container {
+    width: 100%;
+    height: 180px;
+    background: #e2e8f0;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ปรับรูปภาพให้พอดีพื้นที่ */
+}
+
+/* ส่วนข้อมูลในการ์ด */
+.card-body {
+    padding: 25px;
+}
+
+.card-body h3 {
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-body h3 i {
+    color: #0284c7;
+}
+
+.card-body p {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/*Responsive สำหรับหน้าจอขนาดเล็ก*/
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
 }
 </style>
 </head>
@@ -96,15 +186,14 @@ body {
 
 <div class="sidebar">
     <h2>องค์ประกอบคอมพิวเตอร์</h2>
-    
     <ul>
         <li><a href="#"><i class="fas fa-house"></i> หน้าแรก</a></li>
-        <li><a href="#"><i class="fas fa-microchip"></i> CPU</a></li>
-        <li><a href="#"><i class="fas fa-memory"></i> RAM</a></li>
-        <li><a href="#"><i class="fas fa-hard-drive"></i> Storage</a></li>
-        <li><a href="#"><i class="fas fa-desktop"></i> อุปกรณ์แสดงผล</a></li>
-        <li><a href="#"><i class="fas fa-keyboard"></i> อุปกรณ์รับข้อมูล</a></li>
-        <li><a href="#"><i class="fas fa-network-wired"></i> ระบบเครือข่าย</a></li>
+        <li><a href="#cpu"><i class="fas fa-microchip"></i> CPU (หน่วยประมวลผล)</a></li>
+        <li><a href="#ram"><i class="fas fa-memory"></i> RAM (หน่วยความจำหลัก)</a></li>
+        <li><a href="#storage"><i class="fas fa-hard-drive"></i> Storage (หน่วยจัดเก็บข้อมูล)</a></li>
+        <li><a href="#output"><i class="fas fa-desktop"></i> อุปกรณ์แสดงผล</a></li>
+        <li><a href="#input"><i class="fas fa-keyboard"></i> อุปกรณ์รับข้อมูล</a></li>
+        <li><a href="#network"><i class="fas fa-network-wired"></i> ระบบเครือข่าย</a></li>
         <li><a href="#"><i class="fas fa-book"></i> แบบทดสอบ</a></li>
         <li><a href="#"><i class="fas fa-address-card"></i> ผู้จัดทำ</a></li>
     </ul>
@@ -112,7 +201,71 @@ body {
 
 <div class="content">
     <h1>วิชาองค์ประกอบของคอมพิวเตอร์</h1>
-    <p>ยินดีต้อนรับเข้าสู่บทเรียนออนไลน์! เนื้อหาประกอบด้วยหน่วยการเรียนรู้เกี่ยวกับส่วนประกอบต่าง ๆ ของคอมพิวเตอร์และการทำงานของระบบคอมพิวเตอร์อย่างละเอียด</p>
+    <p class="welcome-text">ยินดีต้อนรับเข้าสู่บทเรียนออนไลน์! เนื้อหาประกอบด้วยหน่วยการเรียนรู้เกี่ยวกับส่วนประกอบต่าง ๆ ของคอมพิวเตอร์และการทำงานของระบบคอมพิวเตอร์อย่างละเอียด</p>
+
+    <div class="lesson-grid">
+
+        <div class="card" id="cpu">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500&auto=format&fit=crop&q=60" alt="CPU" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-microchip"></i> CPU (Central Processing Unit)</h3>
+                <p>หน่วยประมวลผลกลาง เปรียบเสมือน "สมอง" ของคอมพิวเตอร์ ทำหน้าที่คำนวณ ตีความคำสั่ง และควบคุมการทำงานของฮาร์ดแวร์ส่วนอื่นๆ ในระบบ ประกอบด้วยหน่วยคำนวณและตรรกะ (ALU) และหน่วยควบคุม (CU)</p>
+            </div>
+        </div>
+
+        <div class="card" id="ram">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?w=500&auto=format&fit=crop&q=60" alt="RAM" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-memory"></i> RAM (Random Access Media)</h3>
+                <p>หน่วยความจำหลักแบบชั่วคราว ทำหน้าที่พักข้อมูลที่กำลังใช้งานอยู่เพื่อให้ CPU สามารถเข้าถึงได้อย่างรวดเร็ว ความเร็วของคอมพิวเตอร์ในการเปิดโปรแกรมพร้อมกันขึ้นอยู่กับขนาดของ RAM แต่เมื่อปิดเครื่องข้อมูลในนี้จะหายไปทั้งหมด</p>
+            </div>
+        </div>
+
+        <div class="card" id="storage">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1601524909162-be87252be298?w=500&auto=format&fit=crop&q=60" alt="Storage" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-hard-drive"></i> Storage (หน่วยจัดเก็บข้อมูล)</h3>
+                <p>หน่วยความจำสำรองถาวร ใช้บันทึกข้อมูล ระบบปฏิบัติการ และโปรแกรมต่างๆ ไว้ในระยะยาว ปัจจุบันนิยมใช้เทคโนโลยี <strong>SSD (Solid State Drive)</strong> เนื่องจากมีความเร็วในการอ่าน-เขียนสูงกว่า <strong>HDD (Hard Disk Drive)</strong> แบบเดิมหลายเท่าตัว</p>
+            </div>
+        </div>
+
+        <div class="card" id="output">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&auto=format&fit=crop&q=60" alt="Output Device" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-desktop"></i> อุปกรณ์แสดงผล (Output Devices)</h3>
+                <p>ทำหน้าที่แปลงผลลัพธ์จากการประมวลผลของคอมพิวเตอร์ให้ออกมาอยู่ในรูปแบบที่มนุษย์เข้าใจได้ เช่น <strong>จอภาพ (Monitor)</strong> สำหรับแสดงภาพ, <strong>ลำโพง (Speaker)</strong> สำหรับส่งสัญญาณเสียง และ <strong>เครื่องพิมพ์ (Printer)</strong> สำหรับเอกสาร</p>
+            </div>
+        </div>
+
+        <div class="card" id="input">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=60" alt="Input Device" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-keyboard"></i> อุปกรณ์รับข้อมูล (Input Devices)</h3>
+                <p>เป็นด่านแรกในการส่งคำสั่งหรือข้อมูลเข้าสู่ระบบคอมพิวเตอร์ ตัวอย่างฮาร์ดแวร์ที่คุ้นเคยกันดีคือ <strong>แป้นพิมพ์ (Keyboard)</strong> สำหรับป้อนตัวอักษร, <strong>เมาส์ (Mouse)</strong> สำหรับควบคุมตัวชี้ และ <strong>ไมโครโฟน (Microphone)</strong> สำหรับรับเสียง</p>
+            </div>
+        </div>
+
+        <div class="card" id="network">
+            <div class="card-img-container">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500&auto=format&fit=crop&q=60" alt="Network" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3><i class="fas fa-network-wired"></i> ระบบเครือข่าย (Network System)</h3>
+                <p>ส่วนที่ช่วยให้คอมพิวเตอร์สื่อสารและแลกเปลี่ยนข้อมูลร่วมกันได้ ประกอบด้วยการเชื่อมต่อผ่านสาย (เช่น สาย LAN) หรือไร้สาย (เช่น Wi-Fi / Bluetooth) ทำงานร่วมกับอุปกรณ์เครือข่ายอย่าง Router หรือ Switch</p>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 </body>
